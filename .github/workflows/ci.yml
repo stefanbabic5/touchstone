@@ -1,0 +1,81 @@
+name: CI
+
+# Everything that can be checked without Claude. A measurement uses a subscription and is run by hand.
+
+on:
+  push:
+    branches: [main]
+  # Every pull request, also one that is stacked on another branch.
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request cancels the run still in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test the scripts and the graders
+        run: node --test evals/*.test.mjs
+
+  parking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: evals/fixtures/parking
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Test
+        run: dotnet test
+      - name: Check the formatting
+        run: dotnet format --verify-no-changes
+
+  shared-notes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: evals/fixtures/shared-notes
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install
+        run: npm ci
+      - name: Check the types
+        run: npm run typecheck
+      - name: Test
+        run: npm test
+
+  # The planted faults are real and pass the tests of the project (ADR-0004).
+  cases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Install the packages of shared-notes
+        run: npm ci
+        working-directory: evals/fixtures/shared-notes
+      - name: Check every case
+        run: node evals/check-cases.mjs
