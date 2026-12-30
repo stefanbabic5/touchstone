@@ -11,6 +11,7 @@ One file for each significant decision. The decision of an accepted record is no
 | [0005](0005-an-imprecise-rule-makes-a-review-incomplete.md) | An imprecise rule makes a review incomplete | Accepted |
 | [0006](0006-a-judge-checks-the-reason.md) | A judge checks the reason, and the judge is checked | Accepted |
 | [0007](0007-the-baseline-leaves-out-the-held-out-cases.md) | The baseline leaves out the held-out cases, and the gate is not adjusted to its result | Accepted |
+| [0008](0008-the-gate-looks-where-there-is-room.md) | The gate asks for a gain where there is room for one, and cost decides from version 1.0 | Accepted |
 
 ## Template
 
