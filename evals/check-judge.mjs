@@ -50,7 +50,7 @@ if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
   try {
     writeSuite(root);
     const options = ["--trust-plugin", "--no-publish", "--model", "haiku", "--judge-model", process.argv[2] ?? "sonnet"];
-    const limits = ["--runs", "1", "--concurrency", "4", "--max-cost-usd", "1", "--output-dir", join(root, "out")];
+    const limits = ["--runs", "1", "--concurrency", "4", "--output-dir", join(root, "out")];
     const run = spawnSync("claude", ["plugin", "eval", root, ...options, ...limits], { encoding: "utf8" });
     if (run.error) throw run.error;
     const results = JSON.parse(readFileSync(join(root, "out/aggregate-result.json"), "utf8"));

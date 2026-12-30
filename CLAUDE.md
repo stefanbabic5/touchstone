@@ -9,7 +9,7 @@ Guidance for Claude Code sessions in this repository.
 - Specification (goals, rules `R-xx`, measurement, phases): [docs/specification.md](docs/specification.md)
 - Decisions: [docs/adr/](docs/adr/README.md)
 
-**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003), and the two fixture projects are in `evals/fixtures/`. The 21 quality cases and the 3 trigger cases are in `evals/cases/`, with their graders (ADR-0006). The judge has been checked. The baseline is measured on the development cases (`docs/measurements/2026-12-30-baseline.md`, ADR-0007). Next: the numbers for the release gate, then CI. There is no plugin manifest yet.
+**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003), and the two fixture projects are in `evals/fixtures/`. The 21 quality cases and the 3 trigger cases are in `evals/cases/`, with their graders (ADR-0006). The judge has been checked. The baseline is measured on the development cases (`docs/measurements/2026-12-30-baseline.md`, ADR-0007). The release gate is defined and decided by a script (ADR-0008). Next: CI. There is no plugin manifest yet.
 
 ## Working agreements
 
@@ -41,7 +41,7 @@ Guidance for Claude Code sessions in this repository.
 Runs count against the subscription's limits. Measure the cost of one case before a whole set, and keep concurrency low.
 
 ```bash
-claude plugin eval . --trust-plugin --scaffold --no-publish --keep-temp --model <model> --judge-model sonnet --runs 1 --case <name> --max-cost-usd <limit>
+claude plugin eval . --trust-plugin --scaffold --no-publish --keep-temp --model <model> --judge-model sonnet --runs 1 --case <name>
 ```
 
 - `--scaffold` runs the setup script of a case with your own rights, outside any sandbox: only for cases written in this repository.
@@ -49,4 +49,6 @@ claude plugin eval . --trust-plugin --scaffold --no-publish --keep-temp --model 
 - `--keep-temp` keeps the messages, which a person may have to read (ADR-0006). Remove the directories afterwards.
 - After a change of the judge's model or of the shared rules in the graders: `node evals/check-judge.mjs` (uses the subscription, about $0.25 by the tool's estimate).
 - `node evals/measures.mjs <aggregate-result.json> [decisions.json]` turns the result into the measures of the specification (§6.2) and lists the reviews for a person to read. The score of the tool is not one of them.
+- `node evals/gate.mjs <aggregate-result.json> [decisions.json]` decides whether a component passes the release gate (specification §6.3). Only for a run of all held-out cases on both sides, three runs each.
+- No `--max-cost-usd`: it stops a measurement halfway (ADR-0008). The limits on turns and time are in the cases.
 - Do not grant `Bash`: on native Windows such a run is refused (ADR-0003).

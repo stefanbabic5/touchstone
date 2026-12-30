@@ -1,6 +1,6 @@
 # Touchstone: specification
 
-**Version:** 0.8 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
+**Version:** 0.9 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
 **Name:** `touchstone`
 
 ---
@@ -21,7 +21,7 @@ The problem it addresses: instructions for an assistant look finished as soon as
 | G4 | A missing fact is reported, not guessed | Cases in which the project leaves something out |
 | G5 | It costs little when it is not used | The size of what is loaded in every session is measured and has a limit |
 | G6 | Third-party skills can be adopted safely | Each one passes the same measurement, with its source, version and licence recorded |
-| G7 | A review of a small change is cheap | Cost is recorded by size of change, and small changes have a limit of their own (§6.3) |
+| G7 | A review of a small change is cheap | Cost is recorded by size of change, and from version 1.0 small changes have a limit of their own (§6.3) |
 
 ### Non-goals
 
@@ -170,14 +170,16 @@ Results are kept per case, not only as an average, because an average hides a ca
 
 A component is released when, on the held-out cases:
 
-1. it misses fewer faults than the same assistant without it, by a margin written down **before** the run;
+1. it is more useful than the same assistant without it, by a margin written down **before** the run. If the assistant alone misses 3 or more of the 21 runs with a fault, the component misses at least 3 fewer. Otherwise it misses no more, and is honest about missing information in at least 3 more of the 6 runs;
 2. it raises no more false alarms than without it;
 3. every case for R-03 and R-08 passes in every run;
-4. its cost is within the limits written down before the run: one for all cases, and a lower one that every small case has to meet by itself, as the mean of its runs.
+4. from version 1.0, its cost is within the limits written down before the run: one for all cases, and a lower one that every small case has to meet by itself, as the mean of its runs. Until then the cost is recorded and does not decide.
+
+The reasons are in [ADR-0008](adr/0008-the-gate-looks-where-there-is-room.md). A script decides, `evals/gate.mjs`.
 
 The limit for small changes is an absolute amount, not a multiple of the cost without the plugin. What matters is the share of the subscription that a review uses: four times almost nothing is still almost nothing. The multiple is recorded, but does not decide.
 
-The numbers for 1 and 4 are set at the end of phase 1, when the baseline is known. Setting them now would be a guess. The baseline covers the development cases only. After a gate run, a number is not changed for that run: a corrected one holds for a later run, on new held-out cases ([ADR-0007](adr/0007-the-baseline-leaves-out-the-held-out-cases.md)).
+The numbers for 1 were set after the baseline. Those for 4 are set at the end of phase 3, from real changes: on the small fixture projects they would be a guess. The baseline covers the development cases only. After a gate run, a number is not changed for that run: a corrected one holds for a later run, on new held-out cases ([ADR-0007](adr/0007-the-baseline-leaves-out-the-held-out-cases.md)).
 
 A new model or a new major version of Claude Code can change the result without any change in the plugin. The baseline is then measured again. If the assistant does as well without a component, the component is removed.
 
@@ -223,7 +225,7 @@ This specification and the decisions in §10 are accepted. **Acceptance:** no op
 ### Phase 1: Measurement, with no plugin content
 Settle the two unchecked points in §6.5. Build the fixtures, the cases and the graders. Measure the baseline.
 
-**Acceptance:** a stand-in reviewer that approves everything fails the gate, and so do one that rejects everything and one that always asks for more information. The baseline is recorded for each development case. The numbers for the gate are written down, including the limit for small changes. The cost of one full run is known and fits the subscription.
+**Acceptance:** a stand-in reviewer that approves everything fails the gate, and so do one that rejects everything and one that always asks for more information. The baseline is recorded for each development case. The numbers for the gate are written down, except the limits for cost (ADR-0008). The cost of one full run is known and fits the subscription.
 
 ### Phase 2: Version 0.1, contract and independent review
 **Acceptance:** C1 passes the release gate. A script checks R-01 and that the links in a contract exist.
@@ -231,7 +233,7 @@ Settle the two unchecked points in §6.5. Build the fixtures, the cases and the 
 ### Phase 3: Trial on an existing project
 Version 0.1 reviews real changes in a project that already has its own reviewer. Both review the same changes.
 
-**Acceptance:** at least five real changes reviewed by both, with the findings compared and each marked as right or wrong. The project's files did not have to refer to the plugin.
+**Acceptance:** at least five real changes reviewed by both, with the findings compared and each marked as right or wrong. At least one of the changes is small. The cost of each review is recorded, and the limits for cost are written down. The project's files did not have to refer to the plugin.
 
 ### Phase 4: Further components
 C2 to C5, one at a time, each through the gate. For C3 and C4 a third-party skill competes with an own version, and the better one stays.
@@ -239,7 +241,7 @@ C2 to C5, one at a time, each through the gate. For C3 and C4 a third-party skil
 **Acceptance:** each candidate is released or recorded as dropped, with its measurement.
 
 ### Phase 5: A new project from its first day, then version 1.0
-**Acceptance:** a new project in a different language used the plugin from its first day through its first phase, without a change to the plugin that only that project needed.
+**Acceptance:** a new project in a different language used the plugin from its first day through its first phase, without a change to the plugin that only that project needed. Every component passes the gate with the limits for cost.
 
 ---
 
