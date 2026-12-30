@@ -1,0 +1,8 @@
+{
+  "name": "touchstone",
+  "version": "0.1.0-experimental.1",
+  "description": "Experimental: a way of working that moves between projects. The plugin holds the procedure, the project states its facts in .claude/contract.md.",
+  "author": { "name": "stefanbabic5" },
+  "repository": "https://github.com/stefanbabic5/touchstone",
+  "license": "MIT"
+}
