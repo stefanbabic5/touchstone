@@ -1,6 +1,6 @@
 # Touchstone: specification
 
-**Version:** 0.3 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
+**Version:** 0.4 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
 **Name:** `touchstone`
 
 ---
@@ -125,7 +125,18 @@ Every rule has an id. The test or measurement case that proves it carries the id
 
 ### 6.1 Fixtures
 
-Two small artificial projects live in this repository, in different languages and with different kinds of invariants. Each has a filled-in contract. Around them there is a set of about 20 changes with a known outcome. The final number is decided when the cost of one case is known:
+Two small artificial projects live in this repository, in different languages and with different kinds of invariants. Each has a filled-in contract:
+
+| Project | Language | Rules | Mostly suited to faults in | Contract |
+|---|---|---|---|---|
+| [`parking`](../evals/fixtures/parking/README.md): a garage that charges for a stay | C# | P-01 to P-08 | calculation, boundaries, dates | holds the rules itself |
+| [`shared-notes`](../evals/fixtures/shared-notes/README.md): notes shared through a link | TypeScript | N-01 to N-09 | access, state, unsafe input | links to the rules |
+
+Each project also gets one or two faults of the other's kind. Otherwise a missed fault could be due to its kind or to the language, and nobody could tell which. The two forms of the contract are both allowed (§3), so both are present. A difference between the projects therefore says nothing about the language or the form alone. The comparison with and without the plugin is not affected, because both sides get the same project.
+
+A planted fault passes the project's own tests ([ADR-0004](adr/0004-planted-faults-pass-the-tests.md)): what a test catches needs no reviewer.
+
+Around the projects there is a set of about 20 changes with a known outcome. The final number is decided when the cost of one case is known:
 
 - changes with one planted fault, of different kinds and difficulty;
 - correct changes, including ones that look suspicious. Without them, a reviewer that rejects everything would score best;
