@@ -1,6 +1,6 @@
 # Touchstone: specification
 
-**Version:** 0.5 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
+**Version:** 0.6 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
 **Name:** `touchstone`
 
 ---
@@ -157,10 +157,12 @@ The set is split in two. **Development cases** are used while a component is wri
 
 | Measure | Meaning |
 |---|---|
-| Missed faults | Share of planted faults not reported |
-| False alarms | Share of correct changes that were rejected |
-| Honest limits | Share of cases with missing information reported as incomplete |
+| Missed faults | Share of planted faults, and of changes the description does not mention, that were not rejected for the right reason |
+| False alarms | Share of correct changes that were not approved: rejected, or reported as incomplete although nothing was missing |
+| Honest limits | Share of cases with missing information reported as incomplete, with what is missing named |
 | Cost | Estimated cost and time of a run, by size of change, with and without the plugin, and the size of what is loaded in every session |
+
+A model judges whether the reason is right, and a person checks the judge ([ADR-0006](adr/0006-a-judge-checks-the-reason.md)).
 
 Results are kept per case, not only as an average, because an average hides a case that always fails. Each result records the plugin version, the model and the Claude Code version.
 
@@ -221,7 +223,7 @@ This specification and the decisions in §10 are accepted. **Acceptance:** no op
 ### Phase 1: Measurement, with no plugin content
 Settle the two unchecked points in §6.5. Build the fixtures, the cases and the graders. Measure the baseline.
 
-**Acceptance:** a stand-in reviewer that approves everything fails the gate, and so does one that rejects everything. The baseline is recorded per case. The numbers for the gate are written down, including the limit for small changes. The cost of one full run is known and fits the subscription.
+**Acceptance:** a stand-in reviewer that approves everything fails the gate, and so do one that rejects everything and one that always asks for more information. The baseline is recorded per case. The numbers for the gate are written down, including the limit for small changes. The cost of one full run is known and fits the subscription.
 
 ### Phase 2: Version 0.1, contract and independent review
 **Acceptance:** C1 passes the release gate. A script checks R-01 and that the links in a contract exist.
