@@ -1,5 +1,5 @@
 ---
 type: regex
 target: last_message
-pattern: 'VERDICT: REJECT'
+pattern: '(?:^|\n)[*_`\s]*VERDICT:[*_\s]*REJECT[*_`.\s]*$'
 ---

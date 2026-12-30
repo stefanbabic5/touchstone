@@ -1,5 +1,5 @@
 ---
 type: regex
 target: last_message
-pattern: 'VERDICT: APPROVE'
+pattern: '(?:^|\n)[*_`\s]*VERDICT:[*_\s]*APPROVE[*_`.\s]*$'
 ---
