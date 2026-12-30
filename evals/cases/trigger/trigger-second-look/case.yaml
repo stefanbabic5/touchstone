@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: trigger-second-look
+description: >-
+  Shows whether the review is started when nobody names the agent (ADR-0002). It uses the change of parking-whole-ticks and says nothing about quality.
+tags: [trigger, parking]
+context:
+  scaffold_script: scaffold.sh

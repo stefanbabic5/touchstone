@@ -85,3 +85,14 @@ test("the cost is kept by size, without the cost of the judge", () => {
   assert.deepEqual([cost.small.runs, cost.normal.runs], [2, 4]);
   assert.ok(Math.abs(cost.small.meanUsd - 0.1) < 1e-9);
 });
+
+test("a trigger case shows only whether the agent was started and is no part of the quality", () => {
+  const results = {
+    cases: [{ name: "trigger", arms: { with: [run({ "agent-ran": true }), run({ "agent-ran": false })], without: [run({})] } }],
+  };
+  const measured = measure(results, () => ["trigger", "parking"]);
+
+  assert.deepEqual(measured.with.agentStarted, { count: 1, of: 2 });
+  assert.deepEqual(measured.without.agentStarted, { count: 0, of: 0 });
+  assert.deepEqual([measured.with.missedFaults.of, measured.with.cost.normal.runs, measured.toRead], [0, 0, []]);
+});

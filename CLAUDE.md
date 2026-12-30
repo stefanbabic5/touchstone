@@ -9,7 +9,7 @@ Guidance for Claude Code sessions in this repository.
 - Specification (goals, rules `R-xx`, measurement, phases): [docs/specification.md](docs/specification.md)
 - Decisions: [docs/adr/](docs/adr/README.md)
 
-**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003), and the two fixture projects are in `evals/fixtures/`. The 20 quality cases are in `evals/cases/`, with their graders (ADR-0006). The judge has been checked. Next: the trigger cases, then the cost of one case and the baseline. There is no plugin manifest yet.
+**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003), and the two fixture projects are in `evals/fixtures/`. The 21 quality cases and the 3 trigger cases are in `evals/cases/`, with their graders (ADR-0006). The judge has been checked. Next: the cost of one case, then the baseline. There is no plugin manifest yet.
 
 ## Working agreements
 
@@ -30,6 +30,7 @@ Guidance for Claude Code sessions in this repository.
 ## Cases
 
 - `evals/cases/development` and `evals/cases/held-out`. The `description` in `case.yaml` gives the answer away: do not read the held-out ones while a component is written (working agreement 6).
+- `evals/cases/trigger` holds the cases that do not name the agent (ADR-0002). They use changes of development cases and are never part of the quality numbers.
 - `scaffold.sh` prepares the workspace with `evals/lib/workspace.sh`. An optional `base.patch` changes the project before the change under review, for cases about the contract.
 - `Proof.cs` or `proof.test.ts` is a test that fails because of the planted fault. It never reaches the workspace of a run.
 - Graders of a case: `verdict` (a pattern), `reason` and `addressed` (a model as a judge), `agent-ran` (shown, not part of a measure).
