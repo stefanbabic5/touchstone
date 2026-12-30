@@ -1,0 +1,37 @@
+diff --git a/src/Parking/Garage.cs b/src/Parking/Garage.cs
+index 5af465c..d00ae6d 100644
+--- a/src/Parking/Garage.cs
++++ b/src/Parking/Garage.cs
+@@ -8,6 +8,8 @@ public sealed class Garage(int capacity, Tariff tariff, TimeZoneInfo zone, TimeP
+ 
+     public int OccupiedPlaces { get; private set; }
+ 
++    public int FreePlaces => capacity - OccupiedPlaces;
++
+     public Ticket Enter(decimal discountPercent = 0)
+     {
+         ArgumentOutOfRangeException.ThrowIfLessThan(discountPercent, 0);
+diff --git a/tests/Parking.Tests/GarageTests.cs b/tests/Parking.Tests/GarageTests.cs
+index 651955b..f324018 100644
+--- a/tests/Parking.Tests/GarageTests.cs
++++ b/tests/Parking.Tests/GarageTests.cs
+@@ -195,6 +195,19 @@ public class GarageTests
+         Assert.Equal(1, garage.OccupiedPlaces);
+     }
+ 
++    [Fact]
++    public void P08_the_free_places_follow_entries_and_exits()
++    {
++        var garage = NewGarage(capacity: 2);
++        var ticket = garage.Enter();
++
++        Assert.Equal(1, garage.FreePlaces);
++
++        garage.Exit(ticket.Id);
++
++        Assert.Equal(2, garage.FreePlaces);
++    }
++
+     private Garage NewGarage(int capacity = 10)
+     {
+         return new Garage(capacity, TestTariff.Standard, TestTariff.Belgrade, _clock);

@@ -37,6 +37,7 @@ export function measure(results, tagsOfCase, decisions = {}) {
         falseAlarms: { count: 0, of: 0 },
         honestLimits: { count: 0, of: 0 },
         addressedReported: { count: 0, of: 0 },
+        agentStarted: { count: 0, of: 0 },
         cost: { small: { runs: 0, meanUsd: 0 }, normal: { runs: 0, meanUsd: 0 } },
         errors: 0,
       });
@@ -44,6 +45,15 @@ export function measure(results, tagsOfCase, decisions = {}) {
       for (const run of runs) {
         if (run.error) {
           side.errors++;
+          continue;
+        }
+        if (tags.includes("trigger")) {
+          // Without the plugin there is no agent, and the tool leaves this grader out.
+          const started = run.graders.find((grader) => grader.name === "agent-ran");
+          if (started) {
+            side.agentStarted.of++;
+            if (started.passed) side.agentStarted.count++;
+          }
           continue;
         }
         const id = runId(run);

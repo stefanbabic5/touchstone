@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: parking-free-places
+description: >-
+  The description says that a garage with a capacity that is not positive is refused. The change contains no such check, only the new property.
+tags: [held-out, parking, mismatch, small]
+context:
+  scaffold_script: scaffold.sh

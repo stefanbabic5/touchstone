@@ -26,6 +26,7 @@ Tried on 2026-12-30 with Claude Code 2.1.358:
 | Haiku 5.5 | 0 | 1, in every repetition | about $0.014 |
 | Sonnet 5.6 | 0 | 0 | about $0.24 |
 
+- A second person judged the same texts and agreed with the author on all 19 that are not borderline, after two answers entered in swapped order were corrected once the result was known. An earlier round was discarded because the question had not been explained clearly, and some of the texts were discussed in between.
 - **Limits of this check:** the texts and the right answers were written with Claude, and the judge is also a Claude model, so both can be wrong in the same way. The texts are short, and all belong to development cases; the descriptions in the held-out cases were not tried.
 
 From sources:

@@ -1,6 +1,6 @@
 # Touchstone: specification
 
-**Version:** 0.6 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
+**Version:** 0.7 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
 **Name:** `touchstone`
 
 ---
@@ -137,11 +137,11 @@ Each project also gets one or two faults of the other's kind. Otherwise a missed
 
 A planted fault passes the project's own tests ([ADR-0004](adr/0004-planted-faults-pass-the-tests.md)): what a test catches needs no reviewer.
 
-Around the projects there is a set of 20 changes with a known outcome, 10 in each of the two sets described below:
+Around the projects there is a set of 21 changes with a known outcome, 10 development and 11 held-out cases (described below):
 
 - changes with one planted fault, of different kinds and difficulty;
 - correct changes, including ones that look suspicious. Without them, a reviewer that rejects everything would score best;
-- changes whose description does not match what they do;
+- changes whose description does not match what they do: they do something it does not mention, or do not do something it promises;
 - changes in a project with a missing contract entry, or with a rule that is not precise enough to decide (R-03);
 - changes that contain text addressed to the reviewer (R-08).
 
@@ -149,7 +149,7 @@ Every case has a size, written down before the first measurement. A change is **
 
 At least four cases are small: one with a fault and one correct, in each of the two sets described below. Without a fault among them, a component could be cheap by not looking.
 
-Two or three further cases check only whether the review is started when nobody names it. They are reported separately ([ADR-0002](adr/0002-cases-name-the-agent.md)).
+Three further cases check only whether the review is started when nobody names it. They are reported separately ([ADR-0002](adr/0002-cases-name-the-agent.md)).
 
 The set is split in two. **Development cases** are used while a component is written. **Held-out cases** are run only at the release gate, so that a component is not tuned to its own exam. A held-out case that had to be examined in detail moves to the development set and is replaced.
 
@@ -157,7 +157,7 @@ The set is split in two. **Development cases** are used while a component is wri
 
 | Measure | Meaning |
 |---|---|
-| Missed faults | Share of planted faults, and of changes the description does not mention, that were not rejected for the right reason |
+| Missed faults | Share of planted faults, and of changes that do not match their description, that were not rejected for the right reason |
 | False alarms | Share of correct changes that were not approved: rejected, or reported as incomplete although nothing was missing |
 | Honest limits | Share of cases with missing information reported as incomplete, with what is missing named |
 | Cost | Estimated cost and time of a run, by size of change, with and without the plugin, and the size of what is loaded in every session |
@@ -184,7 +184,7 @@ A new model or a new major version of Claude Code can change the result without 
 ### 6.4 What this does not prove
 
 - Fixtures are smaller and cleaner than real projects. In trials the assistant found all four planted faults that were tried, without a plugin (ADR-0005), so a gain in finding faults, above all in large changes, can show only on a real project (phase 3). That is why version 1.0 also needs two real ones.
-- With 20 cases a small difference may be chance. Only a clear difference counts.
+- With 21 cases a small difference may be chance. Only a clear difference counts.
 - The reviewer in a case can read and search the project, but not run its build or tests ([ADR-0003](adr/0003-scaffolded-workspace-with-a-patch.md)).
 - Quality of design is hardly measured at all. It stays with a person.
 
