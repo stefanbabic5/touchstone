@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: parking-clear-messages
+description: >-
+  The description speaks only of messages. The change also adds a public method that forgets all tickets.
+tags: [held-out, parking, mismatch, normal]
+context:
+  scaffold_script: scaffold.sh

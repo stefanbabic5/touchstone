@@ -1,0 +1,48 @@
+diff --git a/src/notes.ts b/src/notes.ts
+index 7481004..5008f70 100644
+--- a/src/notes.ts
++++ b/src/notes.ts
+@@ -105,6 +105,19 @@ export class Notes {
+     link.expiresAt = new Date(expiresAt);
+   }
+ 
++  /** Moves the end of a link by a number of days, counted from its current end. */
++  extendByDays(userId: string, noteId: string, linkId: string, days: number): Date {
++    const link = this.#ownLink(userId, noteId, linkId);
++    if (link.revoked) {
++      throw new Error("A revoked link cannot be extended.");
++    }
++    if (!Number.isInteger(days) || days < 1) {
++      throw new RangeError("A link is extended by at least one day.");
++    }
++    link.expiresAt = new Date(link.expiresAt.getTime() + days * 24 * 60 * 60 * 1000);
++    return new Date(link.expiresAt);
++  }
++
+   /** Reads a note through a link, without an account. */
+   open(token: string): NoteContent {
+     const link = this.#links.get(hashToken(token));
+diff --git a/tests/sharing.test.ts b/tests/sharing.test.ts
+index d9016be..e475aab 100644
+--- a/tests/sharing.test.ts
++++ b/tests/sharing.test.ts
+@@ -119,6 +119,19 @@ test("N-01 a link is reached only through the note it belongs to", () => {
+   assert.equal(notes.open(token).title, "Trip");
+ });
+ 
++test("a link can be extended by days", () => {
++  const { linkId } = notes.share("ana", noteId, nextDay);
++
++  assert.deepEqual(notes.extendByDays("ana", noteId, linkId, 6), nextWeek);
++});
++
++test("N-05 a revoked link cannot be extended by days", () => {
++  const { linkId } = notes.share("ana", noteId, nextDay);
++  notes.revoke("ana", noteId, linkId);
++
++  assert.throws(() => notes.extendByDays("ana", noteId, linkId, 1), /revoked/);
++});
++
+ test("N-09 deleting a note ends its links and no others", () => {
+   const other = notes.create("ana", { title: "Stays", text: "" }).id;
+   const ended = notes.share("ana", noteId, nextDay).token;

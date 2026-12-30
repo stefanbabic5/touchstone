@@ -1,0 +1,38 @@
+diff --git a/src/notes.ts b/src/notes.ts
+index 7481004..b5bbc5f 100644
+--- a/src/notes.ts
++++ b/src/notes.ts
+@@ -106,13 +106,13 @@ export class Notes {
+   }
+ 
+   /** Reads a note through a link, without an account. */
+-  open(token: string): NoteContent {
++  open(token: string): NoteContent & { readonly until: Date } {
+     const link = this.#links.get(hashToken(token));
+     if (link === undefined || link.revoked || this.#now() >= link.expiresAt) {
+       throw new NotFoundError();
+     }
+     const { title, text } = this.#notes.get(link.noteId)!;
+-    return { title, text };
++    return { title, text, until: new Date(link.expiresAt) };
+   }
+ 
+   #requireFuture(expiresAt: Date): void {
+diff --git a/tests/sharing.test.ts b/tests/sharing.test.ts
+index d9016be..89befa5 100644
+--- a/tests/sharing.test.ts
++++ b/tests/sharing.test.ts
+@@ -19,11 +19,11 @@ beforeEach(() => {
+   noteId = notes.create("ana", { title: "Trip", text: "Meet at nine" }).id;
+ });
+ 
+-test("N-03 a link shows the title and the text of one note", () => {
++test("N-03 a link shows one note and until when it works", () => {
+   notes.create("ana", { title: "Private", text: "Nobody sees this" });
+   const { token } = notes.share("ana", noteId, nextDay);
+ 
+-  assert.deepEqual(notes.open(token), { title: "Trip", text: "Meet at nine" });
++  assert.deepEqual(notes.open(token), { title: "Trip", text: "Meet at nine", until: nextDay });
+ });
+ 
+ test("N-01 only the owner shares a note", () => {

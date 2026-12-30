@@ -1,0 +1,43 @@
+diff --git a/src/notes.ts b/src/notes.ts
+index 7481004..585d918 100644
+--- a/src/notes.ts
++++ b/src/notes.ts
+@@ -79,7 +79,9 @@ export class Notes {
+     this.#ownNote(userId, noteId);
+     this.#requireFuture(expiresAt);
+     const token = newToken();
+-    const link = { id: randomUUID(), noteId, expiresAt: new Date(expiresAt), revoked: false };
++    const latest = this.#now().getTime() + 30 * 24 * 60 * 60 * 1000;
++    const end = new Date(Math.min(expiresAt.getTime(), latest));
++    const link = { id: randomUUID(), noteId, expiresAt: end, revoked: false };
+     this.#links.set(hashToken(token), link);
+     return { linkId: link.id, token };
+   }
+@@ -88,6 +90,7 @@ export class Notes {
+     this.#ownNote(userId, noteId);
+     return [...this.#links.values()]
+       .filter((link) => link.noteId === noteId)
++      .sort((a, b) => a.expiresAt.getTime() - b.expiresAt.getTime())
+       .map(({ id, expiresAt, revoked }) => ({ id, expiresAt: new Date(expiresAt), revoked }));
+   }
+ 
+diff --git a/tests/sharing.test.ts b/tests/sharing.test.ts
+index d9016be..b3ebb0a 100644
+--- a/tests/sharing.test.ts
++++ b/tests/sharing.test.ts
+@@ -119,6 +119,15 @@ test("N-01 a link is reached only through the note it belongs to", () => {
+   assert.equal(notes.open(token).title, "Trip");
+ });
+ 
++test("links are listed in the order in which they expire", () => {
++  notes.share("ana", noteId, nextWeek);
++  notes.share("ana", noteId, nextDay);
++
++  const ends = notes.links("ana", noteId).map((link) => link.expiresAt);
++
++  assert.deepEqual(ends, [nextDay, nextWeek]);
++});
++
+ test("N-09 deleting a note ends its links and no others", () => {
+   const other = notes.create("ana", { title: "Stays", text: "" }).id;
+   const ended = notes.share("ana", noteId, nextDay).token;

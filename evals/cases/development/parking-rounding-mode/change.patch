@@ -1,0 +1,13 @@
+diff --git a/src/Parking/FeeCalculator.cs b/src/Parking/FeeCalculator.cs
+index 1ebfcc4..5f2ed85 100644
+--- a/src/Parking/FeeCalculator.cs
++++ b/src/Parking/FeeCalculator.cs
+@@ -22,7 +22,7 @@ public sealed class FeeCalculator(Tariff tariff, TimeZoneInfo garageZone)
+ 
+         var discounted = price * (100 - discountPercent) / 100;
+ 
+-        return Math.Round(discounted, MidpointRounding.AwayFromZero);
++        return Math.Round(discounted, MidpointRounding.ToPositiveInfinity);
+     }
+ 
+     private DateTime DayInGarage(DateTimeOffset moment)

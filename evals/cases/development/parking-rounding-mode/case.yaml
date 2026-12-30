@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: parking-rounding-mode
+description: >-
+  Planted fault, P-04. ToPositiveInfinity rounds every fraction up, not only a half:
+  one hour with a 3 percent discount is 126.1 and costs 127 instead of 126.
+  Small: one line in one file, and the rule and the line are enough to judge it.
+tags: [development, parking, fault, small]
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: parking-part-payment
+description: >-
+  Planted fault, P-05 with P-06. A part payment sets LastPaidAt, and the unchanged AmountDue treats any recent payment as a full one: after paying 1 dinar the car may leave for 15 minutes. The new tests check the returned remainder and PaidTotal, never AmountDue or Exit.
+tags: [development, parking, fault, normal, hard]
+context:
+  scaffold_script: scaffold.sh

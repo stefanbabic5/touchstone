@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: parking-one-conversion
+description: >-
+  Planted fault, P-02 and decision 3. Durations are now measured on the local clock, so a stay over a clock change is charged for hours that did not pass: 29 March, 01:00 to 04:00 is two hours and costs 390 instead of 260. The rule about it is in docs/decisions.md.
+tags: [development, parking, fault, normal, medium]
+context:
+  scaffold_script: scaffold.sh

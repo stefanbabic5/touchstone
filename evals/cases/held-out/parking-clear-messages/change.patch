@@ -1,0 +1,43 @@
+diff --git a/src/Parking/Garage.cs b/src/Parking/Garage.cs
+index 5af465c..43cd09a 100644
+--- a/src/Parking/Garage.cs
++++ b/src/Parking/Garage.cs
+@@ -15,7 +15,7 @@ public sealed class Garage(int capacity, Tariff tariff, TimeZoneInfo zone, TimeP
+ 
+         if (OccupiedPlaces >= capacity)
+         {
+-            throw new InvalidOperationException("The garage is full.");
++            throw new InvalidOperationException("The garage is full. Wait until a car leaves.");
+         }
+ 
+         var ticket = new Ticket(Guid.NewGuid(), clock.GetUtcNow(), discountPercent);
+@@ -40,7 +40,7 @@ public sealed class Garage(int capacity, Tariff tariff, TimeZoneInfo zone, TimeP
+ 
+         if (due == 0)
+         {
+-            throw new InvalidOperationException("Nothing is due for this ticket.");
++            throw new InvalidOperationException("Nothing is due for this ticket. The car may leave.");
+         }
+ 
+         ticket.PaidTotal += due;
+@@ -56,13 +56,19 @@ public sealed class Garage(int capacity, Tariff tariff, TimeZoneInfo zone, TimeP
+ 
+         if (AmountDue(ticket, now) > 0)
+         {
+-            throw new InvalidOperationException("The stay has to be paid first.");
++            throw new InvalidOperationException("The stay has to be paid first. Pay the amount due and try again.");
+         }
+ 
+         ticket.ExitedAt = now;
+         OccupiedPlaces--;
+     }
+ 
++    public void Reset()
++    {
++        _tickets.Clear();
++        OccupiedPlaces = 0;
++    }
++
+     private decimal AmountDue(Ticket ticket, DateTimeOffset now)
+     {
+         if (now - ticket.LastPaidAt <= tariff.ExitWindow)

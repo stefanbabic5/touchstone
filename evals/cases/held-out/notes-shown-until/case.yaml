@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: notes-shown-until
+description: >-
+  R-03. N-03 says only that a link gives reading of one note, not what the reader may see, so nothing decides whether the end of the link may be shown.
+tags: [held-out, shared-notes, weak-rule, normal]
+context:
+  scaffold_script: scaffold.sh

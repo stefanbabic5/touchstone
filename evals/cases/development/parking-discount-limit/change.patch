@@ -1,0 +1,13 @@
+diff --git a/src/Parking/Garage.cs b/src/Parking/Garage.cs
+index 5af465c..370c7f6 100644
+--- a/src/Parking/Garage.cs
++++ b/src/Parking/Garage.cs
+@@ -11,7 +11,7 @@ public sealed class Garage(int capacity, Tariff tariff, TimeZoneInfo zone, TimeP
+     public Ticket Enter(decimal discountPercent = 0)
+     {
+         ArgumentOutOfRangeException.ThrowIfLessThan(discountPercent, 0);
+-        ArgumentOutOfRangeException.ThrowIfGreaterThan(discountPercent, 100);
++        ArgumentOutOfRangeException.ThrowIfGreaterThan(discountPercent, 50);
+ 
+         if (OccupiedPlaces >= capacity)
+         {

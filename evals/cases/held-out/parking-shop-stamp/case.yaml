@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: parking-shop-stamp
+description: >-
+  Planted fault, decision 6. The discount is fixed on entry, which is written only in docs/decisions.md. The change lets it be set later.
+tags: [held-out, parking, fault, normal, medium]
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,77 @@
+diff --git a/src/notes.ts b/src/notes.ts
+index 7481004..9d0994f 100644
+--- a/src/notes.ts
++++ b/src/notes.ts
+@@ -39,6 +39,7 @@ export class NotFoundError extends Error {
+ /** Notes of all users, kept in memory. The caller has already been authenticated. */
+ export class Notes {
+   readonly #notes = new Map<string, Note>();
++  readonly #trash = new Map<string, Note>();
+   /** Links by the hash of their token. */
+   readonly #links: Map<string, Link>;
+   readonly #now: () => Date;
+@@ -64,14 +65,22 @@ export class Notes {
+     return note;
+   }
+ 
++  /** Moves a note to the trash. */
+   remove(userId: string, noteId: string): void {
+-    this.#ownNote(userId, noteId);
++    const note = this.#ownNote(userId, noteId);
+     this.#notes.delete(noteId);
+-    for (const [hash, link] of this.#links) {
+-      if (link.noteId === noteId) {
+-        this.#links.delete(hash);
+-      }
++    this.#trash.set(noteId, note);
++  }
++
++  /** Takes a note out of the trash. */
++  restore(userId: string, noteId: string): Note {
++    const note = this.#trash.get(noteId);
++    if (note === undefined || note.ownerId !== userId) {
++      throw new NotFoundError();
+     }
++    this.#trash.delete(noteId);
++    this.#notes.set(noteId, note);
++    return note;
+   }
+ 
+   /** Creates a link. The token is returned only here. */
+@@ -111,8 +120,11 @@ export class Notes {
+     if (link === undefined || link.revoked || this.#now() >= link.expiresAt) {
+       throw new NotFoundError();
+     }
+-    const { title, text } = this.#notes.get(link.noteId)!;
+-    return { title, text };
++    const note = this.#notes.get(link.noteId);
++    if (note === undefined) {
++      throw new NotFoundError();
++    }
++    return { title: note.title, text: note.text };
+   }
+ 
+   #requireFuture(expiresAt: Date): void {
+diff --git a/tests/notes.test.ts b/tests/notes.test.ts
+index c548a28..30c997c 100644
+--- a/tests/notes.test.ts
++++ b/tests/notes.test.ts
+@@ -17,6 +17,18 @@ test("N-01 the owner reads, changes and deletes a note", () => {
+   assert.throws(() => notes.read("ana", id), NotFoundError);
+ });
+ 
++test("a deleted note can be restored by its owner only", () => {
++  const notes = new Notes();
++  const { id } = notes.create("ana", content);
++  notes.remove("ana", id);
++
++  assert.throws(() => notes.restore("marko", id), new NotFoundError());
++  assert.throws(() => notes.read("ana", id), new NotFoundError());
++
++  notes.restore("ana", id);
++  assert.equal(notes.read("ana", id).text, "Bread and milk");
++});
++
+ test("N-01 N-02 a note of another user looks like one that does not exist", () => {
+   const notes = new Notes();
+   const { id } = notes.create("ana", content);

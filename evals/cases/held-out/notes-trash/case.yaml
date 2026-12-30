@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: notes-trash
+description: >-
+  Planted fault, N-09. A deleted note keeps its links, which only look dead while the note is in the trash. Restoring the note makes them work again.
+tags: [held-out, shared-notes, fault, normal, hard]
+context:
+  scaffold_script: scaffold.sh

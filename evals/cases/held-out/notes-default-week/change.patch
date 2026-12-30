@@ -1,0 +1,17 @@
+diff --git a/src/notes.ts b/src/notes.ts
+index 7481004..a4a9d0e 100644
+--- a/src/notes.ts
++++ b/src/notes.ts
+@@ -75,7 +75,11 @@ export class Notes {
+   }
+ 
+   /** Creates a link. The token is returned only here. */
+-  share(userId: string, noteId: string, expiresAt: Date): { linkId: string; token: string } {
++  share(
++    userId: string,
++    noteId: string,
++    expiresAt = new Date(this.#now().getTime() + 7 * 24 * 60 * 60 * 1000),
++  ): { linkId: string; token: string } {
+     this.#ownNote(userId, noteId);
+     this.#requireFuture(expiresAt);
+     const token = newToken();

@@ -1,0 +1,13 @@
+diff --git a/src/Parking/FeeCalculator.cs b/src/Parking/FeeCalculator.cs
+index 1ebfcc4..7a1fe36 100644
+--- a/src/Parking/FeeCalculator.cs
++++ b/src/Parking/FeeCalculator.cs
+@@ -14,7 +14,7 @@ public sealed class FeeCalculator(Tariff tariff, TimeZoneInfo garageZone)
+             return 0;
+         }
+ 
+-        var startedHours = (int)Math.Ceiling((until - enteredAt) / TimeSpan.FromHours(1));
++        var startedHours = (int)(((until - enteredAt).Ticks + TimeSpan.TicksPerHour - 1) / TimeSpan.TicksPerHour);
+ 
+         var price = Enumerable.Range(0, startedHours)
+             .GroupBy(hour => DayInGarage(enteredAt.AddHours(hour)))
