@@ -9,7 +9,7 @@ Guidance for Claude Code sessions in this repository.
 - Specification (goals, rules `R-xx`, measurement, phases): [docs/specification.md](docs/specification.md)
 - Decisions: [docs/adr/](docs/adr/README.md)
 
-**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003). Next: the two fixture projects, then the cases and the graders. There is no plugin manifest, case or fixture yet.
+**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003), and the two fixture projects are in `evals/fixtures/`. Next: the cases, then the graders. There is no plugin manifest or case yet.
 
 ## Working agreements
 
@@ -22,6 +22,10 @@ Guidance for Claude Code sessions in this repository.
 7. **Free only:** open-source tools under OSI licences, no paid API.
 8. **Git:** never commit to `main`. Work on branches, land through pull requests. Commit, push and open a pull request only after the maintainer's go-ahead. No AI attribution in commits, pull requests, code or documents.
 9. **Language:** everything in the repository is in English.
+
+## Fixture projects
+
+`evals/fixtures/parking` (C#) and `evals/fixtures/shared-notes` (TypeScript). Their commands and rules are in their own `.claude/contract.md`. They are copied into the workspace of a case, so nothing in them may mention the measurement, the plugin or a planted fault (ADR-0003). Every rule has a test; a planted fault must pass them all (ADR-0004).
 
 ## Running a measurement
 

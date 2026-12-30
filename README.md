@@ -2,7 +2,7 @@
 
 A Claude Code plugin that carries a way of working from one software project to the next: how a change is reviewed, how work is handed over, how instructions for an AI assistant are written and kept short.
 
-> **Status:** specification only. Nothing is built yet, and there is nothing to install.
+> **Status:** the measurement is being built. There is no plugin yet, and nothing to install.
 
 A touchstone is a stone used to test whether gold is real. The plugin is built on the same idea: **a measurement comes first, and an instruction stays only if the measurement shows that it helps.**
 
