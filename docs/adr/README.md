@@ -8,6 +8,7 @@ One file for each significant decision. The decision of an accepted record is no
 | [0002](0002-cases-name-the-agent.md) | Cases name the agent; a few separate cases do not | Accepted |
 | [0003](0003-scaffolded-workspace-with-a-patch.md) | A script prepares the workspace, and the change is a patch file | Accepted |
 | [0004](0004-planted-faults-pass-the-tests.md) | Planted faults pass the tests of the fixture project | Accepted |
+| [0005](0005-an-imprecise-rule-makes-a-review-incomplete.md) | An imprecise rule makes a review incomplete | Accepted |
 
 ## Template
 
