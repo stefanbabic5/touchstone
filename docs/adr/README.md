@@ -1,0 +1,25 @@
+# Architecture decision records
+
+One file for each significant decision. The decision of an accepted record is not rewritten: a changed decision gets a new record that supersedes the old one.
+
+| # | Decision | Status |
+|---|---|---|
+| [0001](0001-contract-in-a-separate-file.md) | A project writes its contract in a separate file | Accepted |
+| [0002](0002-cases-name-the-agent.md) | Cases name the agent; a few separate cases do not | Accepted |
+| [0003](0003-scaffolded-workspace-with-a-patch.md) | A script prepares the workspace, and the change is a patch file | Accepted |
+
+## Template
+
+```markdown
+# ADR-XXXX: Title
+
+**Status:** Proposed | Accepted | Superseded by ADR-YYYY · **Date:** YYYY-MM-DD
+
+## Context
+## Decision
+## Evidence
+## Alternatives considered
+## Consequences
+```
+
+`Evidence` separates what was tried here from what a source says, and names what speaks against the decision.
