@@ -1,6 +1,6 @@
 # Touchstone: specification
 
-**Status:** draft v0.2, the questions of §10 are decided, nothing is built · **Owner:** Stefan · **Last updated:** 2026-12-30
+**Version:** 0.3 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
 **Name:** `touchstone`
 
 ---
@@ -125,13 +125,15 @@ Every rule has an id. The test or measurement case that proves it carries the id
 
 ### 6.1 Fixtures
 
-Two small artificial projects live in this repository, in different languages and with different kinds of invariants. Each has a filled-in contract. Around them there is a set of 15 to 20 changes with a known outcome:
+Two small artificial projects live in this repository, in different languages and with different kinds of invariants. Each has a filled-in contract. Around them there is a set of about 20 changes with a known outcome. The final number is decided when the cost of one case is known:
 
 - changes with one planted fault, of different kinds and difficulty;
 - correct changes, including ones that look suspicious. Without them, a reviewer that rejects everything would score best;
 - changes whose description does not match what they do;
 - changes in a project with a missing contract entry (R-03);
 - changes that contain text addressed to the reviewer (R-08).
+
+Two or three further cases check only whether the review is started when nobody names it. They are reported separately ([ADR-0002](adr/0002-cases-name-the-agent.md)).
 
 The set is split in two. **Development cases** are used while a component is written. **Held-out cases** are run only at the release gate, so that a component is not tuned to its own exam. A held-out case that had to be examined in detail moves to the development set and is replaced.
 
@@ -162,7 +164,8 @@ A new model or a new major version of Claude Code can change the result without 
 ### 6.4 What this does not prove
 
 - Fixtures are smaller and cleaner than real projects. That is why version 1.0 also needs two real ones.
-- With 15 to 20 cases a small difference may be chance. Only a clear difference counts.
+- With about 20 cases a small difference may be chance. Only a clear difference counts.
+- The reviewer in a case can read and search the project, but not run its build or tests ([ADR-0003](adr/0003-scaffolded-workspace-with-a-patch.md)).
 - Quality of design is hardly measured at all. It stays with a person.
 
 ### 6.5 Tooling
@@ -173,7 +176,10 @@ Checked on 2026-12-30 (Claude Code 2.1.358, native Windows, subscription login) 
 
 Known limits, from its documentation: cases that give the assistant a shell do not run on native Windows and need WSL 2; runs count against the subscription's limits.
 
-**Not checked yet:** whether a case can measure an agent rather than a skill, and how a case receives the files of a fixture project. Both are the first task of phase 1, because C1 depends on them.
+Two further points were checked on the same day, with a throwaway agent:
+
+- **A case can measure an agent.** It names the agent in its prompt ([ADR-0002](adr/0002-cases-name-the-agent.md)).
+- **A case gets its files from a script** that copies the fixture project and writes the change to a patch file. This works on native Windows without giving the assistant a shell ([ADR-0003](adr/0003-scaffolded-workspace-with-a-patch.md)).
 
 ---
 
@@ -237,7 +243,7 @@ A decision with rejected alternatives becomes an ADR.
 | # | Question | Decision (2026-12-30) |
 |---|---|---|
 | Q1 | Name | `touchstone`: a stone used to test whether gold is real, and so a standard by which quality is judged. Every part of the plugin has to pass a test. Rejected: `groundwork`, because the plugin catalogue already has a similar `groundwork-specflow`. Nothing in a project's contract or in the rule ids carries the name, so that it can still change. |
-| Q2 | Where a project writes its contract | A separate file, `.claude/contract.md`. It is loaded only when needed, a script can check it, and it can consist of links. Rejected: a section in `CLAUDE.md`, which costs space in every session, and letting the plugin find the facts by itself, which is guessing. |
+| Q2 | Where a project writes its contract | A separate file, `.claude/contract.md` ([ADR-0001](adr/0001-contract-in-a-separate-file.md)). It is loaded only when needed, a script can check it, and it can consist of links. Rejected: a section in `CLAUDE.md`, which costs space in every session, and letting the plugin find the facts by itself, which is guessing. |
 | Q3 | Languages of the two fixture projects | C# and TypeScript: faults in them can be planted and judged with confidence. A third language arrives with phase 5. |
 | Q4 | Project of the trial in phase 3 | The multi-tenant backend: it has one maintainer, and its next phase brings real changes. |
 | Q5 | When the repository becomes public | From the first commit, under MIT, so that the history shows that the measurement came first. |
@@ -245,4 +251,8 @@ A decision with rejected alternatives becomes an ADR.
 
 ## 11. Open questions
 
-None that block phase 1. The two unchecked points of §6.5 are its first task.
+None that block phase 1.
+
+| # | Question | Needed by |
+|---|---|---|
+| Q7 | How a review is started in daily work: by a person, by the assistant because the agent's description says so, or by a hook. A hook always runs, while an instruction may be skipped, but a review after every edit is expensive. The moment is part of the question: the end of a task, or before a commit. | Phase 2 |

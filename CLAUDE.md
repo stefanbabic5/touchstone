@@ -1,0 +1,36 @@
+# CLAUDE.md
+
+Guidance for Claude Code sessions in this repository.
+
+## What this is
+
+**touchstone** is a Claude Code plugin that carries a way of working from one software project to the next. Every part of it is measured with and without the plugin, and stays only if the measurement shows that it helps.
+
+- Specification (goals, rules `R-xx`, measurement, phases): [docs/specification.md](docs/specification.md)
+- Decisions: [docs/adr/](docs/adr/README.md)
+
+**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003). Next: the two fixture projects, then the cases and the graders. There is no plugin manifest, case or fixture yet.
+
+## Working agreements
+
+1. **Measurement first.** No component, not even a draft, is written before its cases exist and the baseline is measured (R-05).
+2. **Nothing project-specific in the plugin** (R-01). The two fixture projects are the only place for project facts.
+3. **Decisions are written down** as ADRs, with the rejected alternatives and the evidence. The decision of an accepted ADR is not rewritten; a new ADR supersedes it. The specification is updated in the same change.
+4. **Rules are traceable.** The test or case that proves a rule carries its id in its name. Ids are never reused.
+5. **Evidence over claims.** Documents claim only what a test, a measurement or a cited source shows. What is planned is labelled as planned.
+6. **Held-out cases stay held out** (specification §6.1): they are run only at the release gate, and are not read while a component is written.
+7. **Free only:** open-source tools under OSI licences, no paid API.
+8. **Git:** never commit to `main`. Work on branches, land through pull requests. Commit, push and open a pull request only after the maintainer's go-ahead. No AI attribution in commits, pull requests, code or documents.
+9. **Language:** everything in the repository is in English.
+
+## Running a measurement
+
+Runs count against the subscription's limits. Measure the cost of one case before a whole set, and keep concurrency low.
+
+```bash
+claude plugin eval . --trust-plugin --scaffold --no-publish --model <model> --runs 1 --case <name> --max-cost-usd <limit>
+```
+
+- `--scaffold` runs the setup script of a case with your own rights, outside any sandbox: only for cases written in this repository.
+- `--no-publish` keeps the report local.
+- Do not grant `Bash`: on native Windows such a run is refused (ADR-0003).
