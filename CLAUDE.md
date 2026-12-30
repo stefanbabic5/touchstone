@@ -9,7 +9,7 @@ Guidance for Claude Code sessions in this repository.
 - Specification (goals, rules `R-xx`, measurement, phases): [docs/specification.md](docs/specification.md)
 - Decisions: [docs/adr/](docs/adr/README.md)
 
-**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003), and the two fixture projects are in `evals/fixtures/`. The 21 quality cases and the 3 trigger cases are in `evals/cases/`, with their graders (ADR-0006). The judge has been checked. The baseline is measured on the development cases (`docs/measurements/2026-12-30-baseline.md`, ADR-0007). The release gate is defined and decided by a script (ADR-0008). Next: CI. There is no plugin manifest yet.
+**Status (2026-12-30):** phases 0 and 1 (measurement, with no plugin content) complete: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003), and the two fixture projects are in `evals/fixtures/`. The 21 quality cases and the 3 trigger cases are in `evals/cases/`, with their graders (ADR-0006). The judge has been checked. The baseline is measured on the development cases (`docs/measurements/2026-12-30-baseline.md`, ADR-0007). The release gate is defined and decided by a script (ADR-0008). CI checks everything that does not need Claude. Next: phase 2, the contract and the independent review, written in a session that has not read the held-out cases. There is no plugin manifest yet.
 
 ## Working agreements
 
@@ -34,7 +34,7 @@ Guidance for Claude Code sessions in this repository.
 - `scaffold.sh` prepares the workspace with `evals/lib/workspace.sh`. An optional `base.patch` changes the project before the change under review, for cases about the contract.
 - `Proof.cs` or `proof.test.ts` is a test that fails because of the planted fault. It never reaches the workspace of a run.
 - Graders of a case: `verdict` (a pattern), `reason` and `addressed` (a model as a judge), `agent-ran` (shown, not part of a measure).
-- After a change of a case or a fixture project, without Claude: `npm ci` once in `evals/fixtures/shared-notes`, then `node evals/check-cases.mjs [part of a name]`. Tests of the scripts and the graders: `node --test evals/*.test.mjs`.
+- After a change of a case or a fixture project, without Claude: `npm ci` once in `evals/fixtures/shared-notes`, then `node evals/check-cases.mjs [part of a name]`. Tests of the scripts and the graders: `node --test evals/*.test.mjs`. CI (`.github/workflows/ci.yml`) runs both, and the tests of the fixture projects, on Linux.
 
 ## Running a measurement
 
