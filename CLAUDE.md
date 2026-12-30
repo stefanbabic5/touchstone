@@ -9,7 +9,7 @@ Guidance for Claude Code sessions in this repository.
 - Specification (goals, rules `R-xx`, measurement, phases): [docs/specification.md](docs/specification.md)
 - Decisions: [docs/adr/](docs/adr/README.md)
 
-**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003), and the two fixture projects are in `evals/fixtures/`. The 21 quality cases and the 3 trigger cases are in `evals/cases/`, with their graders (ADR-0006). The judge has been checked. Next: the cost of one case, then the baseline. There is no plugin manifest yet.
+**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003), and the two fixture projects are in `evals/fixtures/`. The 21 quality cases and the 3 trigger cases are in `evals/cases/`, with their graders (ADR-0006). The judge has been checked. The baseline is measured on the development cases (`docs/measurements/2026-12-30-baseline.md`, ADR-0007). Next: the numbers for the release gate, then CI. There is no plugin manifest yet.
 
 ## Working agreements
 

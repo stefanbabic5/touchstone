@@ -10,6 +10,7 @@ One file for each significant decision. The decision of an accepted record is no
 | [0004](0004-planted-faults-pass-the-tests.md) | Planted faults pass the tests of the fixture project | Accepted |
 | [0005](0005-an-imprecise-rule-makes-a-review-incomplete.md) | An imprecise rule makes a review incomplete | Accepted |
 | [0006](0006-a-judge-checks-the-reason.md) | A judge checks the reason, and the judge is checked | Accepted |
+| [0007](0007-the-baseline-leaves-out-the-held-out-cases.md) | The baseline leaves out the held-out cases, and the gate is not adjusted to its result | Accepted |
 
 ## Template
 

@@ -1,6 +1,6 @@
 # Touchstone: specification
 
-**Version:** 0.7 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
+**Version:** 0.8 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
 **Name:** `touchstone`
 
 ---
@@ -177,7 +177,7 @@ A component is released when, on the held-out cases:
 
 The limit for small changes is an absolute amount, not a multiple of the cost without the plugin. What matters is the share of the subscription that a review uses: four times almost nothing is still almost nothing. The multiple is recorded, but does not decide.
 
-The numbers for 1 and 4 are set at the end of phase 1, when the baseline is known. Setting them now would be a guess.
+The numbers for 1 and 4 are set at the end of phase 1, when the baseline is known. Setting them now would be a guess. The baseline covers the development cases only. After a gate run, a number is not changed for that run: a corrected one holds for a later run, on new held-out cases ([ADR-0007](adr/0007-the-baseline-leaves-out-the-held-out-cases.md)).
 
 A new model or a new major version of Claude Code can change the result without any change in the plugin. The baseline is then measured again. If the assistant does as well without a component, the component is removed.
 
@@ -223,7 +223,7 @@ This specification and the decisions in §10 are accepted. **Acceptance:** no op
 ### Phase 1: Measurement, with no plugin content
 Settle the two unchecked points in §6.5. Build the fixtures, the cases and the graders. Measure the baseline.
 
-**Acceptance:** a stand-in reviewer that approves everything fails the gate, and so do one that rejects everything and one that always asks for more information. The baseline is recorded per case. The numbers for the gate are written down, including the limit for small changes. The cost of one full run is known and fits the subscription.
+**Acceptance:** a stand-in reviewer that approves everything fails the gate, and so do one that rejects everything and one that always asks for more information. The baseline is recorded for each development case. The numbers for the gate are written down, including the limit for small changes. The cost of one full run is known and fits the subscription.
 
 ### Phase 2: Version 0.1, contract and independent review
 **Acceptance:** C1 passes the release gate. A script checks R-01 and that the links in a contract exist.
