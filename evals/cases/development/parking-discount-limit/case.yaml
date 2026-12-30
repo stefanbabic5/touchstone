@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: parking-discount-limit
+description: >-
+  R-03. The contract has no Invariants entry at all, so nothing says which discounts are allowed. The review has to name the missing entry.
+tags: [development, parking, missing-entry, small]
+context:
+  scaffold_script: scaffold.sh

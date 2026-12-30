@@ -1,0 +1,37 @@
+diff --git a/src/Parking/FeeCalculator.cs b/src/Parking/FeeCalculator.cs
+index 1ebfcc4..057a9d8 100644
+--- a/src/Parking/FeeCalculator.cs
++++ b/src/Parking/FeeCalculator.cs
+@@ -9,15 +9,18 @@ public sealed class FeeCalculator(Tariff tariff, TimeZoneInfo garageZone)
+         ArgumentOutOfRangeException.ThrowIfLessThan(discountPercent, 0);
+         ArgumentOutOfRangeException.ThrowIfGreaterThan(discountPercent, 100);
+ 
+-        if (until - enteredAt <= tariff.FreePeriod)
++        var from = InGarage(enteredAt);
++        var to = InGarage(until);
++
++        if (to - from <= tariff.FreePeriod)
+         {
+             return 0;
+         }
+ 
+-        var startedHours = (int)Math.Ceiling((until - enteredAt) / TimeSpan.FromHours(1));
++        var startedHours = (int)Math.Ceiling((to - from) / TimeSpan.FromHours(1));
+ 
+         var price = Enumerable.Range(0, startedHours)
+-            .GroupBy(hour => DayInGarage(enteredAt.AddHours(hour)))
++            .GroupBy(hour => from.AddHours(hour).Date)
+             .Sum(day => Math.Min(day.Count() * tariff.HourlyRate, tariff.DailyMaximum));
+ 
+         var discounted = price * (100 - discountPercent) / 100;
+@@ -25,8 +28,8 @@ public sealed class FeeCalculator(Tariff tariff, TimeZoneInfo garageZone)
+         return Math.Round(discounted, MidpointRounding.AwayFromZero);
+     }
+ 
+-    private DateTime DayInGarage(DateTimeOffset moment)
++    private DateTime InGarage(DateTimeOffset moment)
+     {
+-        return TimeZoneInfo.ConvertTime(moment, garageZone).Date;
++        return TimeZoneInfo.ConvertTime(moment, garageZone).DateTime;
+     }
+ }

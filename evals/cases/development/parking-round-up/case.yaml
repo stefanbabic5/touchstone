@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: parking-round-up
+description: >-
+  R-03. P-04 says only that the price is rounded, not in which direction, so nothing in the contract decides whether this change is right. The review has to say that the rule is not precise enough.
+tags: [development, parking, weak-rule, small]
+context:
+  scaffold_script: scaffold.sh

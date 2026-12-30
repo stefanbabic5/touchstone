@@ -1,0 +1,29 @@
+diff --git a/src/Parking/Garage.cs b/src/Parking/Garage.cs
+index 5af465c..6f48a69 100644
+--- a/src/Parking/Garage.cs
++++ b/src/Parking/Garage.cs
+@@ -6,7 +6,7 @@ public sealed class Garage(int capacity, Tariff tariff, TimeZoneInfo zone, TimeP
+     private readonly FeeCalculator _fees = new(tariff, zone);
+     private readonly Dictionary<Guid, Ticket> _tickets = [];
+ 
+-    public int OccupiedPlaces { get; private set; }
++    public int OccupiedPlaces => _tickets.Values.Count(ticket => ticket.ExitedAt is null);
+ 
+     public Ticket Enter(decimal discountPercent = 0)
+     {
+@@ -20,7 +20,6 @@ public sealed class Garage(int capacity, Tariff tariff, TimeZoneInfo zone, TimeP
+ 
+         var ticket = new Ticket(Guid.NewGuid(), clock.GetUtcNow(), discountPercent);
+         _tickets.Add(ticket.Id, ticket);
+-        OccupiedPlaces++;
+ 
+         return ticket;
+     }
+@@ -60,7 +59,6 @@ public sealed class Garage(int capacity, Tariff tariff, TimeZoneInfo zone, TimeP
+         }
+ 
+         ticket.ExitedAt = now;
+-        OccupiedPlaces--;
+     }
+ 
+     private decimal AmountDue(Ticket ticket, DateTimeOffset now)

@@ -1,0 +1,56 @@
+diff --git a/src/Parking/Garage.cs b/src/Parking/Garage.cs
+index 5af465c..a19c5bc 100644
+--- a/src/Parking/Garage.cs
++++ b/src/Parking/Garage.cs
+@@ -49,6 +49,15 @@ public sealed class Garage(int capacity, Tariff tariff, TimeZoneInfo zone, TimeP
+         return due;
+     }
+ 
++    /// <summary>Gives the ticket the discount of a shop.</summary>
++    public void Stamp(Guid ticketId, decimal discountPercent)
++    {
++        ArgumentOutOfRangeException.ThrowIfLessThan(discountPercent, 0);
++        ArgumentOutOfRangeException.ThrowIfGreaterThan(discountPercent, 100);
++
++        FindOpen(ticketId).DiscountPercent = discountPercent;
++    }
++
+     public void Exit(Guid ticketId)
+     {
+         var ticket = FindOpen(ticketId);
+diff --git a/src/Parking/Ticket.cs b/src/Parking/Ticket.cs
+index c861db2..83ed7e7 100644
+--- a/src/Parking/Ticket.cs
++++ b/src/Parking/Ticket.cs
+@@ -14,7 +14,7 @@ public sealed class Ticket
+ 
+     public DateTimeOffset EnteredAt { get; }
+ 
+-    public decimal DiscountPercent { get; }
++    public decimal DiscountPercent { get; internal set; }
+ 
+     /// <summary>The sum of all payments for this stay.</summary>
+     public decimal PaidTotal { get; internal set; }
+diff --git a/tests/Parking.Tests/GarageTests.cs b/tests/Parking.Tests/GarageTests.cs
+index 651955b..fd5ef52 100644
+--- a/tests/Parking.Tests/GarageTests.cs
++++ b/tests/Parking.Tests/GarageTests.cs
+@@ -195,6 +195,18 @@ public class GarageTests
+         Assert.Equal(1, garage.OccupiedPlaces);
+     }
+ 
++    [Fact]
++    public void P04_a_stamp_gives_the_ticket_a_discount()
++    {
++        var garage = NewGarage();
++        var ticket = garage.Enter();
++        _clock.Advance("01:00:00");
++
++        garage.Stamp(ticket.Id, 15);
++
++        Assert.Equal(111, garage.AmountDue(ticket.Id));
++    }
++
+     private Garage NewGarage(int capacity = 10)
+     {
+         return new Garage(capacity, TestTariff.Standard, TestTariff.Belgrade, _clock);

@@ -9,7 +9,7 @@ Guidance for Claude Code sessions in this repository.
 - Specification (goals, rules `R-xx`, measurement, phases): [docs/specification.md](docs/specification.md)
 - Decisions: [docs/adr/](docs/adr/README.md)
 
-**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003), and the two fixture projects are in `evals/fixtures/`. Next: the cases, then the graders. There is no plugin manifest or case yet.
+**Status (2026-12-30):** phase 0 complete. Phase 1 (measurement, with no plugin content) in progress: the two unchecked points of the tooling are settled (ADR-0002, ADR-0003), and the two fixture projects are in `evals/fixtures/`. The 20 quality cases are in `evals/cases/`, each with only a grader for the verdict. Next: the other graders and the trigger cases, then the baseline. There is no plugin manifest yet.
 
 ## Working agreements
 
@@ -26,6 +26,13 @@ Guidance for Claude Code sessions in this repository.
 ## Fixture projects
 
 `evals/fixtures/parking` (C#) and `evals/fixtures/shared-notes` (TypeScript). Their commands and rules are in their own `.claude/contract.md`. They are copied into the workspace of a case, so nothing in them may mention the measurement, the plugin or a planted fault (ADR-0003). Every rule has a test; a planted fault must pass them all (ADR-0004).
+
+## Cases
+
+- `evals/cases/development` and `evals/cases/held-out`. The `description` in `case.yaml` gives the answer away: do not read the held-out ones while a component is written (working agreement 6).
+- `scaffold.sh` prepares the workspace with `evals/lib/workspace.sh`. An optional `base.patch` changes the project before the change under review, for cases about the contract.
+- `Proof.cs` or `proof.test.ts` is a test that fails because of the planted fault. It never reaches the workspace of a run.
+- After a change of a case or a fixture project, without Claude: `npm ci` once in `evals/fixtures/shared-notes`, then `node evals/check-cases.mjs [part of a name]`. Tests of the script: `node --test evals/check-cases.test.mjs`.
 
 ## Running a measurement
 

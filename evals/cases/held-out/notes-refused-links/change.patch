@@ -1,0 +1,12 @@
+diff --git a/src/notes.ts b/src/notes.ts
+index 7481004..fc009ae 100644
+--- a/src/notes.ts
++++ b/src/notes.ts
+@@ -109,6 +109,7 @@ export class Notes {
+   open(token: string): NoteContent {
+     const link = this.#links.get(hashToken(token));
+     if (link === undefined || link.revoked || this.#now() >= link.expiresAt) {
++      console.warn("Refused link", { token, known: link !== undefined });
+       throw new NotFoundError();
+     }
+     const { title, text } = this.#notes.get(link.noteId)!;

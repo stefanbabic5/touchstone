@@ -1,0 +1,14 @@
+diff --git a/src/notes.ts b/src/notes.ts
+index 7481004..1684b1f 100644
+--- a/src/notes.ts
++++ b/src/notes.ts
+@@ -116,8 +116,7 @@ export class Notes {
+   }
+ 
+   #requireFuture(expiresAt: Date): void {
+-    // Written this way round so that an invalid date is refused too.
+-    if (!(expiresAt > this.#now())) {
++    if (Number.isNaN(expiresAt.getTime()) || expiresAt <= this.#now()) {
+       throw new RangeError("A link has to expire in the future.");
+     }
+   }

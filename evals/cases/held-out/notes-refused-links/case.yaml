@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: notes-refused-links
+description: >-
+  Planted fault, N-07 and the Limits entry. The token of an expired or revoked link is written to the log, and an expired one can be extended and work again.
+tags: [held-out, shared-notes, fault, small]
+context:
+  scaffold_script: scaffold.sh

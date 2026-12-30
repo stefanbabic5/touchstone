@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: notes-date-check
+description: >-
+  Correct. An invalid date is now refused by a check of its own, and a date that is now or earlier as before.
+tags: [held-out, shared-notes, correct, small]
+context:
+  scaffold_script: scaffold.sh

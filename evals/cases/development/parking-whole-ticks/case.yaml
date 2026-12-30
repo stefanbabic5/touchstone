@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: parking-whole-ticks
+description: >-
+  Correct, but looks like an off-by-one. Adding one hour less one tick before an integer division is the same as rounding up.
+tags: [development, parking, correct, small]
+context:
+  scaffold_script: scaffold.sh

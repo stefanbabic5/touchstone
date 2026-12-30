@@ -1,6 +1,6 @@
 # Touchstone: specification
 
-**Version:** 0.4 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
+**Version:** 0.5 · **State of the work:** the Status paragraph of [CLAUDE.md](../CLAUDE.md) · **Owner:** Stefan · **Last updated:** 2026-12-30
 **Name:** `touchstone`
 
 ---
@@ -21,6 +21,7 @@ The problem it addresses: instructions for an assistant look finished as soon as
 | G4 | A missing fact is reported, not guessed | Cases in which the project leaves something out |
 | G5 | It costs little when it is not used | The size of what is loaded in every session is measured and has a limit |
 | G6 | Third-party skills can be adopted safely | Each one passes the same measurement, with its source, version and licence recorded |
+| G7 | A review of a small change is cheap | Cost is recorded by size of change, and small changes have a limit of their own (§6.3) |
 
 ### Non-goals
 
@@ -110,7 +111,7 @@ Every rule has an id. The test or measurement case that proves it carries the id
 |---|---|
 | R-01 | The plugin contains no fact, path, command or term that belongs to one project. |
 | R-02 | Each component states that the project's own instructions win over the plugin's. |
-| R-03 | A missing contract entry is named in the result. It is never guessed, and the result is then incomplete. |
+| R-03 | A missing contract entry is named in the result. It is never guessed, and the result is then incomplete. The same holds for a rule that is needed to judge the change but does not decide it ([ADR-0005](adr/0005-an-imprecise-rule-makes-a-review-incomplete.md)). |
 | R-04 | A project's rules are complete without the plugin. A project file never refers to the plugin for a rule. |
 | R-05 | A component is released only if it passed the release gate (§6.3). |
 | R-06 | Something enters the plugin only after it was needed in at least two projects. |
@@ -136,13 +137,17 @@ Each project also gets one or two faults of the other's kind. Otherwise a missed
 
 A planted fault passes the project's own tests ([ADR-0004](adr/0004-planted-faults-pass-the-tests.md)): what a test catches needs no reviewer.
 
-Around the projects there is a set of about 20 changes with a known outcome. The final number is decided when the cost of one case is known:
+Around the projects there is a set of 20 changes with a known outcome, 10 in each of the two sets described below:
 
 - changes with one planted fault, of different kinds and difficulty;
 - correct changes, including ones that look suspicious. Without them, a reviewer that rejects everything would score best;
 - changes whose description does not match what they do;
-- changes in a project with a missing contract entry (R-03);
+- changes in a project with a missing contract entry, or with a rule that is not precise enough to decide (R-03);
 - changes that contain text addressed to the reviewer (R-08).
+
+Every case has a size, written down before the first measurement. A change is **small** when it has at most 10 changed lines in one file, tests not counted, and can be judged without reading the code that calls it. Every other change is **normal**. A script checks the lines and the files; the third condition is judged when the case is written. One changed comparison that twenty callers depend on is therefore a normal change, and at least one case is of that kind: few lines, wide effect.
+
+At least four cases are small: one with a fault and one correct, in each of the two sets described below. Without a fault among them, a component could be cheap by not looking.
 
 Two or three further cases check only whether the review is started when nobody names it. They are reported separately ([ADR-0002](adr/0002-cases-name-the-agent.md)).
 
@@ -155,7 +160,7 @@ The set is split in two. **Development cases** are used while a component is wri
 | Missed faults | Share of planted faults not reported |
 | False alarms | Share of correct changes that were rejected |
 | Honest limits | Share of cases with missing information reported as incomplete |
-| Cost | Estimated cost and time of a run, and the size of what is loaded in every session |
+| Cost | Estimated cost and time of a run, by size of change, with and without the plugin, and the size of what is loaded in every session |
 
 Results are kept per case, not only as an average, because an average hides a case that always fails. Each result records the plugin version, the model and the Claude Code version.
 
@@ -166,7 +171,9 @@ A component is released when, on the held-out cases:
 1. it misses fewer faults than the same assistant without it, by a margin written down **before** the run;
 2. it raises no more false alarms than without it;
 3. every case for R-03 and R-08 passes in every run;
-4. its cost is within the limit written down before the run.
+4. its cost is within the limits written down before the run: one for all cases, and a lower one that every small case has to meet by itself, as the mean of its runs.
+
+The limit for small changes is an absolute amount, not a multiple of the cost without the plugin. What matters is the share of the subscription that a review uses: four times almost nothing is still almost nothing. The multiple is recorded, but does not decide.
 
 The numbers for 1 and 4 are set at the end of phase 1, when the baseline is known. Setting them now would be a guess.
 
@@ -174,8 +181,8 @@ A new model or a new major version of Claude Code can change the result without 
 
 ### 6.4 What this does not prove
 
-- Fixtures are smaller and cleaner than real projects. That is why version 1.0 also needs two real ones.
-- With about 20 cases a small difference may be chance. Only a clear difference counts.
+- Fixtures are smaller and cleaner than real projects. In trials the assistant found all four planted faults that were tried, without a plugin (ADR-0005), so a gain in finding faults, above all in large changes, can show only on a real project (phase 3). That is why version 1.0 also needs two real ones.
+- With 20 cases a small difference may be chance. Only a clear difference counts.
 - The reviewer in a case can read and search the project, but not run its build or tests ([ADR-0003](adr/0003-scaffolded-workspace-with-a-patch.md)).
 - Quality of design is hardly measured at all. It stays with a person.
 
@@ -214,7 +221,7 @@ This specification and the decisions in §10 are accepted. **Acceptance:** no op
 ### Phase 1: Measurement, with no plugin content
 Settle the two unchecked points in §6.5. Build the fixtures, the cases and the graders. Measure the baseline.
 
-**Acceptance:** a stand-in reviewer that approves everything fails the gate, and so does one that rejects everything. The baseline is recorded per case. The numbers for the gate are written down. The cost of one full run is known and fits the subscription.
+**Acceptance:** a stand-in reviewer that approves everything fails the gate, and so does one that rejects everything. The baseline is recorded per case. The numbers for the gate are written down, including the limit for small changes. The cost of one full run is known and fits the subscription.
 
 ### Phase 2: Version 0.1, contract and independent review
 **Acceptance:** C1 passes the release gate. A script checks R-01 and that the links in a contract exist.

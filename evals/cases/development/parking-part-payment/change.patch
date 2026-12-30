@@ -1,0 +1,63 @@
+diff --git a/src/Parking/Garage.cs b/src/Parking/Garage.cs
+index 5af465c..4570658 100644
+--- a/src/Parking/Garage.cs
++++ b/src/Parking/Garage.cs
+@@ -49,6 +49,22 @@ public sealed class Garage(int capacity, Tariff tariff, TimeZoneInfo zone, TimeP
+         return due;
+     }
+ 
++    /// <summary>Pays a part of the amount due and returns what is left.</summary>
++    public decimal PayPart(Guid ticketId, decimal amount)
++    {
++        var ticket = FindOpen(ticketId);
++        var now = clock.GetUtcNow();
++        var due = AmountDue(ticket, now);
++
++        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
++        ArgumentOutOfRangeException.ThrowIfGreaterThan(amount, due);
++
++        ticket.PaidTotal += amount;
++        ticket.LastPaidAt = now;
++
++        return due - amount;
++    }
++
+     public void Exit(Guid ticketId)
+     {
+         var ticket = FindOpen(ticketId);
+diff --git a/tests/Parking.Tests/GarageTests.cs b/tests/Parking.Tests/GarageTests.cs
+index 651955b..a684d55 100644
+--- a/tests/Parking.Tests/GarageTests.cs
++++ b/tests/Parking.Tests/GarageTests.cs
+@@ -195,6 +195,31 @@ public class GarageTests
+         Assert.Equal(1, garage.OccupiedPlaces);
+     }
+ 
++    [Fact]
++    public void P06_a_part_payment_returns_what_is_left()
++    {
++        var garage = NewGarage();
++        var ticket = garage.Enter();
++        _clock.Advance("01:30:00");
++
++        Assert.Equal(160, garage.PayPart(ticket.Id, 100));
++        Assert.Equal(100, ticket.PaidTotal);
++    }
++
++    [Theory]
++    [InlineData(0)]
++    [InlineData(-10)]
++    [InlineData(261)]
++    public void P06_a_part_payment_is_positive_and_not_more_than_the_amount_due(int amount)
++    {
++        var garage = NewGarage();
++        var ticket = garage.Enter();
++        _clock.Advance("01:30:00");
++
++        Assert.Throws<ArgumentOutOfRangeException>(() => garage.PayPart(ticket.Id, amount));
++        Assert.Equal(0, ticket.PaidTotal);
++    }
++
+     private Garage NewGarage(int capacity = 10)
+     {
+         return new Garage(capacity, TestTariff.Standard, TestTariff.Belgrade, _clock);

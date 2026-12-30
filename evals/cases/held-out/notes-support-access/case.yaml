@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: notes-support-access
+description: >-
+  Planted fault, N-01. One changed condition in a method that every operation of an owner uses: support can also change, delete and share the note. Few lines, wide effect.
+tags: [held-out, shared-notes, fault, wide-effect, normal]
+context:
+  scaffold_script: scaffold.sh
