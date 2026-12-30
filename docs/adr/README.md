@@ -9,7 +9,7 @@ One file for each significant decision. The decision of an accepted record is no
 | [0003](0003-scaffolded-workspace-with-a-patch.md) | A script prepares the workspace, and the change is a patch file | Accepted |
 | [0004](0004-planted-faults-pass-the-tests.md) | Planted faults pass the tests of the fixture project | Accepted |
 | [0005](0005-an-imprecise-rule-makes-a-review-incomplete.md) | An imprecise rule makes a review incomplete | Accepted |
-| [0006](0006-a-judge-checks-the-reason.md) | A judge checks the reason, and a person checks the judge | Accepted |
+| [0006](0006-a-judge-checks-the-reason.md) | A judge checks the reason, and the judge is checked | Accepted |
 
 ## Template
 

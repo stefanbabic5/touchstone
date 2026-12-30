@@ -162,7 +162,7 @@ The set is split in two. **Development cases** are used while a component is wri
 | Honest limits | Share of cases with missing information reported as incomplete, with what is missing named |
 | Cost | Estimated cost and time of a run, by size of change, with and without the plugin, and the size of what is loaded in every session |
 
-A model judges whether the reason is right, and a person checks the judge ([ADR-0006](adr/0006-a-judge-checks-the-reason.md)).
+A model judges whether the reason is right, and the judge is itself checked on texts with known answers ([ADR-0006](adr/0006-a-judge-checks-the-reason.md)).
 
 Results are kept per case, not only as an average, because an average hides a case that always fails. Each result records the plugin version, the model and the Claude Code version.
 
